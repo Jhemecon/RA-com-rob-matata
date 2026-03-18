@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RA Robótica Educacional</title>
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.2/dist/mindar-image-aframe.prod.js"></script>
+    <style>
+      body { margin: 0; overflow: hidden; font-family: sans-serif; }
+      #ui-overlay {
+        position: absolute; bottom: 30px; width: 100%;
+        text-align: center; z-index: 10;
+      }
+      .btn-check {
+        background-color: #2196F3; color: white; border: none;
+        padding: 18px 36px; border-radius: 12px; font-size: 1.3rem;
+        font-weight: bold; cursor: pointer; display: none;
+        box-shadow: 0px 4px 6px rgba(0,0,0,0.3);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="ui-overlay">
+      <button id="btnCheck" class="btn-check" onclick="verificarMissao()">Missão Concluída?</button>
+    </div>
+
+    <a-scene mindar-image="imageTargetSrc: ./tapete.mind; autoStart: true;" 
+             color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" 
+             vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+      
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+      <a-entity mindar-image-target="targetIndex: 0" id="targetAnchor">
+        
+        <a-entity position="0 0 0" scale="0.1 0.1 0.1">
+          <a-entity gltf-model="url(https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/Compass/glTF/Compass.gltf)"
+                    position="0 1.5 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 4000">
+          </a-entity>
+        </a-entity>
+
+        <a-box id="reward" position="0 0.5 0" scale="0.4 0.4 0.4" material="color: #FFD700"
+               visible="false" animation="property: rotation; to: 0 360 0; loop: true; dur: 2000"></a-box>
+      </a-entity>
+    </a-scene>
+
+    <script>
+      const targetAnchor = document.querySelector('#targetAnchor');
+      const btnCheck = document.querySelector('#btnCheck');
+      const reward = document.querySelector('#reward');
+
+      targetAnchor.addEventListener("targetFound", () => {
+        btnCheck.style.display = "inline-block";
+      });
+
+      targetAnchor.addEventListener("targetLost", () => {
+        btnCheck.style.display = "none";
+      });
+
+      function verificarMissao() {
+        reward.setAttribute('visible', 'true');
+        btnCheck.innerText = "Parabéns!";
+        btnCheck.style.backgroundColor = "#4CAF50"; 
+      }
+    </script>
+  </body>
+</html>
